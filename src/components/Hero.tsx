@@ -350,7 +350,7 @@ export function Hero({ waitlistUrl }: { waitlistUrl: string }) {
           {...fadeUp(INTRO.footer)}
           className="mb-3 text-center font-mono text-[0.7rem] font-medium tracking-[0.18em] text-butter sm:text-xs"
         >
-          SPRING 2027 • CAMPBELL / SAN JOSE, CA
+          SPRING 2027 • SOUTH BAY, CA
         </motion.p>
         <dl className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">
           {STATS.map((s, i) => (

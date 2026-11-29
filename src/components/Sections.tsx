@@ -225,7 +225,7 @@ const FAQS = [
   },
   {
     q: "Do I need a team beforehand?",
-    a: "No — sign up solo and match with teammates during our morning mixer, or bring up to 3 friends.",
+    a: "No — sign up solo and match with teammates at the event, or bring up to 3 friends.",
   },
   {
     q: "Who can attend?",
