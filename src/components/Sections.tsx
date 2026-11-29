@@ -364,14 +364,6 @@ export function Sponsors({ sponsorEmail, prospectusUrl }: { sponsorEmail: string
           builders, and venue costs — so 30–50 South Bay high schoolers can build their first project without paying a cent.
         </p>
 
-        <div className="mt-8 max-w-3xl rounded-2xl bg-bg/90 p-5 text-sm leading-relaxed text-ink sm:p-6 sm:text-base">
-          <p>
-            Fiscally sponsored by <strong className="font-bold">The Hack Foundation (d.b.a. Hack Club)</strong>, a
-            501(c)(3) nonprofit (EIN: <span className="font-mono">81-2908499</span>) via HCB—all contributions are
-            100% tax-deductible.
-          </p>
-        </div>
-
         <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
           <a
             href={mailto}
@@ -434,7 +426,7 @@ export function Footer({ waitlistUrl, sponsorEmail }: { waitlistUrl: string; spo
               southbay
               <Dot />
             </span>{" "}
-            © {new Date().getFullYear()} SouthBay Hacks · A Hack Club event
+            © {new Date().getFullYear()} SouthBay Hacks · South Bay, CA
           </span>
           <a href={`mailto:${sponsorEmail}`} className="hover:text-ink">
             {sponsorEmail}
