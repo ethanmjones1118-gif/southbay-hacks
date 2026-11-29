@@ -34,7 +34,7 @@ const STICKERS: StickerDef[] = [
   { kind: "bubble", left: 59, top: 18, size: 92, rot: 8, depth: 0.65, m: { left: 63, top: 27 } },
   { kind: "sparkle", left: 68, top: 11, size: 46, rot: 0, depth: 0.25 },
   { kind: "heart", left: 74, top: 27, size: 78, rot: 14, depth: 1.35, front: true, m: { left: 81, top: 38 } },
-  { kind: "rocket", left: 86, top: 17, size: 132, rot: 0, depth: 1.3, front: true, m: { left: 87, top: 22 } },
+  { kind: "rocket", left: 86, top: 21, size: 132, rot: 0, depth: 1.3, front: true, m: { left: 87, top: 22 } },
   { kind: "sprout", left: 99, top: 57, size: 80, rot: 16, depth: 0.55 },
   // left edge
   { kind: "code", left: 9, top: 24, size: 124, rot: -12, depth: 1.1, m: { left: 13, top: 24 } },
@@ -321,7 +321,7 @@ export function Hero({ waitlistUrl }: { waitlistUrl: string }) {
           <motion.h1
             className="text-center leading-[0.9] font-extrabold tracking-[-0.055em] text-ink select-none"
             style={{
-              fontSize: "clamp(2.4rem, 11.5vw, 10.5rem)",
+              fontSize: compact ? "clamp(2.4rem, 11.5vw, 10.5rem)" : "clamp(3rem, min(9vw, 16vh), 10.5rem)",
               rotate: headRotate,
               x: headX,
               y: headY,
@@ -370,9 +370,10 @@ export function Hero({ waitlistUrl }: { waitlistUrl: string }) {
         </dl>
         <motion.p
           {...fadeUp(INTRO.footer + 0.35, 8)}
-          className="mt-4 text-center font-mono text-[0.62rem] leading-relaxed tracking-[0.14em] text-sage/80 sm:text-[0.68rem]"
+          className="mt-4 text-center font-mono text-[0.62rem] leading-relaxed tracking-[0.14em] text-balance text-sage/80 sm:text-[0.68rem]"
         >
-          SOUTHBAY HACKS • FREE AI FOR SOCIAL GOOD HACKATHON FOR SOUTH BAY HIGH SCHOOLERS (GRADES 9–12)
+          SOUTHBAY HACKS • FREE AI FOR SOCIAL GOOD HACKATHON FOR SOUTH BAY HIGH SCHOOLERS{" "}
+          <span className="whitespace-nowrap">(GRADES 9–12)</span>
         </motion.p>
       </div>
     </section>

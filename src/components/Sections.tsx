@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useId, useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { StickerArt, type StickerKind } from "./Stickers";
 import { DURATION, EASE_OUT, SPRING_UI, reveal, revealDelay } from "../motion";
@@ -52,6 +52,18 @@ function Badge({ kind, rot, className = "" }: { kind: StickerKind; rot: number; 
 
 const Dot = () => <span className="text-butter">.</span>;
 
+/** Stops "1-on-1" from breaking at its hyphens. */
+const keepTogether = (text: string) =>
+  text.split(/(1-on-1)/).map((part, i) =>
+    part === "1-on-1" ? (
+      <span key={i} className="whitespace-nowrap">
+        {part}
+      </span>
+    ) : (
+      part
+    ),
+  );
+
 /* ------------------------------------------------------------------ */
 /* Why Come                                                            */
 /* ------------------------------------------------------------------ */
@@ -96,22 +108,20 @@ export function WhyCome() {
       }
       intro="Never been to a hackathon? Never written a line of code? Perfect. Every part of the day is designed so your first project actually ships."
     >
-      <div className="grid gap-4 sm:gap-5 md:grid-cols-2">
+      <div className="grid gap-4 sm:gap-5 lg:grid-cols-3">
         {WHY.map((item, i) => (
           <motion.article
             key={item.n}
             {...reveal}
-            transition={revealDelay(i % 2)}
-            className={`card-hover group relative flex gap-5 overflow-hidden rounded-[1.75rem] border border-line bg-card p-6 sm:p-8 ${
-              i === WHY.length - 1 && WHY.length % 2 === 1 ? "md:col-span-2" : ""
-            }`}
+            transition={revealDelay(i)}
+            className="card-hover group relative flex gap-5 overflow-hidden rounded-[1.75rem] border border-line bg-card p-6 sm:p-8 lg:flex-col-reverse lg:justify-end"
           >
             <div className="min-w-0 flex-1">
               <p className="font-mono text-xs tracking-[0.16em] text-sage uppercase">
                 <span className="text-butter">{item.n} /</span> {item.tag}
               </p>
               <h3 className="mt-3 text-2xl leading-tight font-extrabold tracking-[-0.035em] text-ink sm:text-[1.7rem]">
-                {item.title}
+                {keepTogether(item.title)}
               </h3>
               <p className="mt-3 leading-relaxed text-sage">{item.body}</p>
             </div>
@@ -201,78 +211,13 @@ export function Tracks() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Schedule                                                            */
-/* ------------------------------------------------------------------ */
-
-const SCHEDULE = [
-  {
-    time: "9:30 AM",
-    title: "Check-In, Morning Snacks & Low-Pressure Team Mixer",
-    note: "Teams of 1–4; solo signups welcome.",
-  },
-  { time: "10:00 AM", title: "Opening Ceremony" },
-  { time: "10:45 AM", title: "Hacking Begins", note: "1-on-1 mentor check-ins all day." },
-  { time: "1:00 PM", title: "Free Pizza Lunch Break" },
-  {
-    time: "4:45 PM",
-    title: "Casual Table Demos",
-    note: "Science-fair style — no stressful stage pitch required for everyone.",
-  },
-  { time: "5:30 PM", title: "Finalist Showcase & Awards", highlight: true },
-];
-
-export function Schedule() {
-  return (
-    <Section
-      id="schedule"
-      eyebrow="Sample day schedule"
-      title={
-        <>
-          One Saturday, start to ship
-          <Dot />
-        </>
-      }
-    >
-      <motion.div {...reveal} className="rounded-[1.75rem] border border-line bg-card p-3 sm:p-5">
-        <div className="flex items-center justify-between px-3 pt-2 pb-4 font-mono text-[0.68rem] tracking-[0.16em] text-sage uppercase sm:px-4">
-          <span>Saturday · Spring 2027</span>
-          <span className="hidden sm:inline">Times subject to change</span>
-        </div>
-        <ol className="relative">
-          {SCHEDULE.map((row, i) => (
-            <motion.li
-              key={row.time}
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.6 }}
-              transition={{ duration: DURATION.base, ease: EASE_OUT, delay: 0.1 + i * 0.06 }}
-              className="grid grid-cols-[5.25rem_1fr] items-baseline gap-x-4 border-t border-line px-3 py-5 sm:grid-cols-[8rem_1fr] sm:gap-x-8 sm:px-4"
-            >
-              <time className="font-mono text-sm font-bold text-butter tabular-nums sm:text-base">{row.time}</time>
-              <div>
-                <p
-                  className={`text-lg font-bold tracking-[-0.02em] sm:text-xl ${row.highlight ? "text-butter" : "text-ink"}`}
-                >
-                  {row.title}
-                </p>
-                {row.note && <p className="mt-1 text-sage">{row.note}</p>}
-              </div>
-            </motion.li>
-          ))}
-        </ol>
-      </motion.div>
-    </Section>
-  );
-}
-
-/* ------------------------------------------------------------------ */
 /* FAQ                                                                 */
 /* ------------------------------------------------------------------ */
 
 const FAQS = [
   {
     q: "Do I need to know how to code?",
-    a: "Not at all. We provide starter templates and 1-on-1 mentors all day to help you build your first working app from scratch.",
+    a: "Not at all. We provide starter templates, modern AI tools, and 1-on-1 mentors all day so you can build your first working app from scratch.",
   },
   {
     q: "How much does it cost?",
@@ -290,6 +235,7 @@ const FAQS = [
 
 function FaqItem({ q, a, defaultOpen }: { q: string; a: string; defaultOpen?: boolean }) {
   const [open, setOpen] = useState(!!defaultOpen);
+  const panelId = useId();
   return (
     <div
       className={`rounded-3xl border bg-card transition-colors duration-300 ${open ? "border-white/15" : "border-line hover:border-white/10"}`}
@@ -298,6 +244,7 @@ function FaqItem({ q, a, defaultOpen }: { q: string; a: string; defaultOpen?: bo
         type="button"
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
+        aria-controls={panelId}
         className="group flex w-full items-center justify-between gap-4 rounded-3xl px-6 py-5 text-left sm:px-7 sm:py-6"
       >
         <span className="text-lg font-bold tracking-[-0.02em] text-ink sm:text-xl">{q}</span>
@@ -335,6 +282,7 @@ function FaqItem({ q, a, defaultOpen }: { q: string; a: string; defaultOpen?: bo
               opacity: 0,
               transition: { height: { duration: 0.32, ease: EASE_OUT }, opacity: { duration: 0.15 } },
             }}
+            id={panelId}
             className="overflow-hidden"
           >
             <p className="px-6 pb-6 leading-relaxed text-sage sm:px-7">{a}</p>

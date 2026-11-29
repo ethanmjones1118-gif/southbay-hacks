@@ -6,7 +6,6 @@ const NAV_ITEMS = [
   { id: "home", label: "Home" },
   { id: "why-come", label: "Why Come" },
   { id: "tracks", label: "Tracks" },
-  { id: "schedule", label: "Schedule" },
   { id: "faq", label: "FAQ" },
   { id: "sponsors", label: "Sponsors" },
 ] as const;
@@ -108,7 +107,7 @@ export function Dock({ waitlistUrl }: { waitlistUrl: string }) {
                   href={`#${item.id}`}
                   data-id={item.id}
                   onClick={(e) => go(e, item.id)}
-                  aria-current={isActive ? "true" : undefined}
+                  aria-current={isActive ? "location" : undefined}
                   className={`relative block rounded-full px-3 py-2 text-[0.8rem] font-semibold transition-colors duration-300 sm:px-4 sm:text-sm ${
                     isActive ? "text-ink" : "text-sage hover:text-ink"
                   }`}

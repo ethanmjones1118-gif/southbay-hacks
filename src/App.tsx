@@ -1,18 +1,18 @@
 import { MotionConfig } from "framer-motion";
 import { Hero } from "./components/Hero";
 import { Dock } from "./components/Dock";
-import { Faq, Footer, Schedule, Sponsors, Tracks, WhyCome } from "./components/Sections";
+import { Faq, Footer, Sponsors, Tracks, WhyCome } from "./components/Sections";
 
 /**
  * Swap these to point the site at your real links.
- * - waitlistUrl:   Google Form / Luma / Tally link used by every "Join Waitlist" button
- * - sponsorEmail:  shown in the Sponsors section and used for the prospectus mailto
+ * - waitlistUrl:   Google Form link used by every "Join Waitlist" button
+ * - sponsorEmail:  contact address shown in the FAQ, Sponsors section and footer
  * - prospectusUrl: drop a PDF in /public and point here; set to "" to hide the link
  */
 const CONFIG = {
   waitlistUrl: "https://docs.google.com/forms/d/e/1FAIpQLScCHHdMP7FUOzu_Ji7xII0w_mGy2fH49cEpLVVr1PYygddahw/viewform",
-  sponsorEmail: "ethan@southbayhacks.org",
-  prospectusUrl: "/prospectus.pdf",
+  sponsorEmail: "ethanmjones1118@gmail.com",
+  prospectusUrl: "",
 };
 
 export default function App() {
@@ -23,7 +23,6 @@ export default function App() {
         <main>
           <WhyCome />
           <Tracks />
-          <Schedule />
           <Faq contactEmail={CONFIG.sponsorEmail} />
           <Sponsors sponsorEmail={CONFIG.sponsorEmail} prospectusUrl={CONFIG.prospectusUrl} />
         </main>
