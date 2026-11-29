@@ -59,14 +59,6 @@ const Dot = () => <span className="text-butter">.</span>;
 const WHY = [
   {
     n: "01",
-    tag: "Kickoff Workshop",
-    title: "Zero-to-Live-App in 30 Minutes",
-    body: "Start the morning with a hands-on walkthrough showing how to go from an idea to a live website using modern AI tools and starter templates.",
-    sticker: "terminal",
-    rot: -8,
-  },
-  {
-    n: "02",
     tag: "Beginner-Only Prize",
     title: "Best First-Time Hack",
     body: "Our headline prize is strictly reserved for teams new to hackathons.",
@@ -74,7 +66,7 @@ const WHY = [
     rot: 10,
   },
   {
-    n: "03",
+    n: "02",
     tag: "Local Impact",
     title: "Real Community Problems",
     body: "Build apps for local nonprofits, food pantries, schools, sustainability, or accessibility.",
@@ -82,7 +74,7 @@ const WHY = [
     rot: -6,
   },
   {
-    n: "04",
+    n: "03",
     tag: "Zero Cost",
     title: "Free Food, Swag & 1-on-1 Mentors",
     body: "Free pizza lunch, snacks, custom die-cut laptop stickers, and mentors all day.",
@@ -110,7 +102,9 @@ export function WhyCome() {
             key={item.n}
             {...reveal}
             transition={revealDelay(i % 2)}
-            className="card-hover group relative flex gap-5 overflow-hidden rounded-[1.75rem] border border-line bg-card p-6 sm:p-8"
+            className={`card-hover group relative flex gap-5 overflow-hidden rounded-[1.75rem] border border-line bg-card p-6 sm:p-8 ${
+              i === WHY.length - 1 && WHY.length % 2 === 1 ? "md:col-span-2" : ""
+            }`}
           >
             <div className="min-w-0 flex-1">
               <p className="font-mono text-xs tracking-[0.16em] text-sage uppercase">
@@ -216,7 +210,7 @@ const SCHEDULE = [
     title: "Check-In, Morning Snacks & Low-Pressure Team Mixer",
     note: "Teams of 1–4; solo signups welcome.",
   },
-  { time: "10:00 AM", title: "Opening & “Zero-to-Live-App” Beginner Workshop" },
+  { time: "10:00 AM", title: "Opening Ceremony" },
   { time: "10:45 AM", title: "Hacking Begins", note: "1-on-1 mentor check-ins all day." },
   { time: "1:00 PM", title: "Free Pizza Lunch Break" },
   {
@@ -278,11 +272,11 @@ export function Schedule() {
 const FAQS = [
   {
     q: "Do I need to know how to code?",
-    a: "Not at all. We start with a beginner workshop, provide starter templates, and help you build your first working app from scratch.",
+    a: "Not at all. We provide starter templates and 1-on-1 mentors all day to help you build your first working app from scratch.",
   },
   {
     q: "How much does it cost?",
-    a: "$0. Admission, workshops, lunch, snacks, and stickers are 100% free.",
+    a: "$0. Admission, lunch, snacks, and stickers are 100% free.",
   },
   {
     q: "Do I need a team beforehand?",
